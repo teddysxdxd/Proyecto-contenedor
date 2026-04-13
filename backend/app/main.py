@@ -7,11 +7,32 @@ import crud, models, schemas
 from database import engine, get_db, init_db
 
 init_db()
-
 app = FastAPI(
     title="Sistema de Puntos de Interés",
-    description="API para gestión de puntos de interés con capacidades geoespaciales",
-    version="1.0.0"
+    description="""
+    ## API para gestión de puntos de interés con capacidades geoespaciales
+    
+    ### Características:
+    - Registro de puntos con ubicación geográfica
+    - Búsqueda por proximidad (geoespacial)
+    - Filtrado por categorías
+    - Estadísticas en tiempo real
+    
+    ### Categorías disponibles:
+    - `cultural` - Museos, monumentos, sitios históricos
+    - `natural` - Parques, lagos, volcanes, reservas
+    - `gastronómico` - Restaurantes, mercados, comidas típicas
+    - `transporte` - Aeropuertos, estaciones, terminales
+    - `arquitectura` - Edificios emblemáticos, iglesias
+    """,
+    version="2.0.0",
+    contact={
+        "name": "Sistema de Puntos de Interés",
+        "email": "soporte@puntosinteres.com",
+    },
+    license_info={
+        "name": "MIT",
+    },
 )
 
 app.add_middleware(

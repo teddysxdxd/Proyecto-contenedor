@@ -1,69 +1,107 @@
-from sqlalchemy.orm import Session
-from database import SessionLocal, engine
+from database import SessionLocal
 from models import PuntoInteres
-import crud
 from schemas import PuntoInteresCreate
+import crud
 
 def seed_database():
     db = SessionLocal()
     
+    # Verificar si ya hay datos
     count = db.query(PuntoInteres).count()
     if count > 0:
-        print(f"La base de datos ya tiene {count} puntos. No se ejecutará seeding.")
-        db.close()
-        return
+        print(f"⚠️ La base de datos ya tiene {count} puntos.")
+        respuesta = input("¿Deseas eliminar todos los datos existentes y cargar nuevos? (s/n): ")
+        if respuesta.lower() != 's':
+            print("❌ Seeding cancelado.")
+            db.close()
+            return
+        
+        # Eliminar todos los puntos existentes
+        db.query(PuntoInteres).delete()
+        db.commit()
+        print(f"✅ Eliminados {count} puntos existentes.")
     
+    # Puntos de ejemplo (ahora en Guatemala)
     puntos_ejemplo = [
         PuntoInteresCreate(
-            nombre="Plaza Mayor",
-            descripcion="Plaza principal del centro histórico",
-            latitud=40.4168,
-            longitud=-3.7038,
-            categoria="cultural"
-        ),
-        PuntoInteresCreate(
-            nombre="Parque del Retiro",
-            descripcion="Parque público con jardines y estanques",
-            latitud=40.4154,
-            longitud=-3.6835,
+            nombre="Lago de Atitlán",
+            descripcion="Hermoso lago rodeado de tres volcanes en Sololá",
+            latitud=14.6969,
+            longitud=-91.1836,
             categoria="natural"
         ),
         PuntoInteresCreate(
-            nombre="Museo del Prado",
-            descripcion="Museo de arte con obras maestras europeas",
-            latitud=40.4138,
-            longitud=-3.6921,
+            nombre="Antigua Guatemala",
+            descripcion="Ciudad colonial, Patrimonio de la Humanidad por UNESCO",
+            latitud=14.5567,
+            longitud=-90.7329,
             categoria="cultural"
         ),
         PuntoInteresCreate(
-            nombre="Restaurante Botín",
-            descripcion="Restaurante tradicional de cocina española",
-            latitud=40.4133,
-            longitud=-3.7069,
+            nombre="Tikal",
+            descripcion="Impresionante ciudad maya en medio de la selva de Petén",
+            latitud=17.2220,
+            longitud=-89.6237,
+            categoria="cultural"
+        ),
+        PuntoInteresCreate(
+            nombre="Volcán Pacaya",
+            descripcion="Volcán activo donde puedes ver lava cercana",
+            latitud=14.3814,
+            longitud=-90.6008,
+            categoria="natural"
+        ),
+        PuntoInteresCreate(
+            nombre="Castillo de San Felipe",
+            descripcion="Fortaleza española en el Lago de Izabal",
+            latitud=15.6400,
+            longitud=-88.9933,
+            categoria="cultural"
+        ),
+        PuntoInteresCreate(
+            nombre="Semuc Champey",
+            descripcion="Puentes naturales de piedra caliza con piscinas turquesas",
+            latitud=15.5333,
+            longitud=-89.9500,
+            categoria="natural"
+        ),
+        PuntoInteresCreate(
+            nombre="Chichicastenango",
+            descripcion="Famoso mercado maya y iglesia de Santo Tomás",
+            latitud=14.9444,
+            longitud=-91.1111,
+            categoria="cultural"
+        ),
+        PuntoInteresCreate(
+            nombre="Catedral Metropolitana",
+            descripcion="Catedral principal de la Ciudad de Guatemala",
+            latitud=14.6429,
+            longitud=-90.5127,
+            categoria="arquitectura"
+        ),
+        PuntoInteresCreate(
+            nombre="Mercado Central",
+            descripcion="Mercado típico con artesanías y comida guatemalteca",
+            latitud=14.6418,
+            longitud=-90.5123,
             categoria="gastronómico"
         ),
         PuntoInteresCreate(
-            nombre="Estación de Atocha",
-            descripcion="Principal estación de tren con jardín interior",
-            latitud=40.4076,
-            longitud=-3.6925,
+            nombre="Aeropuerto La Aurora",
+            descripcion="Principal aeropuerto internacional de Guatemala",
+            latitud=14.5833,
+            longitud=-90.5275,
             categoria="transporte"
-        ),
-        PuntoInteresCreate(
-            nombre="Torre Picasso",
-            descripcion="Rascacielos emblemático en el Paseo de la Castellana",
-            latitud=40.4508,
-            longitud=-3.6916,
-            categoria="arquitectura"
         )
     ]
     
+    # Insertar nuevos puntos
     for punto in puntos_ejemplo:
         crud.create_punto(db, punto)
-        print(f"✅ Creado: {punto.nombre}")
+        print(f"✅ Creado: {punto.nombre} ({punto.categoria})")
     
     db.close()
-    print(f"🎉 Seeding completado! {len(puntos_ejemplo)} puntos creados.")
+    print(f"\n🎉 Seeding completado! {len(puntos_ejemplo)} puntos creados en Guatemala.")
 
 if __name__ == "__main__":
     seed_database()
